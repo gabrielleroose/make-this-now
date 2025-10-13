@@ -9,3 +9,8 @@ app = Flask(__name__)
 @app.route("/")
 def display_index():
     return render_template("index.html")
+
+
+@app.route("/about/")
+def display_about():
+    return render_template("about.html")
