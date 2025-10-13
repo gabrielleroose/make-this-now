@@ -2,7 +2,7 @@
 
 <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
   <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="#">Home</a></li>
+    <li class="breadcrumb-item"><a href="{{ url_for('display_index') }}">Home</a></li>
     <li class="breadcrumb-item active" aria-current="page">About</li>
   </ol>
 </nav>
@@ -11,10 +11,10 @@
   your own kitchen?</p>
 
 <figure>
-  <img src="#" class="img-fluid"
+  <img src="{{ url_for('static', filename='images/mise-en-place-unsplash.jpg')}}" class="img-fluid"
     alt="mise en place with diced meat and vegetables in bowls">
-  <figcaption>Photo by <a href="#">Rudy Issa</a> on <a
-    href="#">Unsplash</a>
+  <figcaption>Photo by <a href="https://unsplash.com/@rudy_issa">Rudy Issa</a> on <a
+    href="https://unsplash.com/photos/sliced-meat-on-white-ceramic-plate-KVacTm0QeEA">Unsplash</a>
   </figcaption>
 </figure>
 
