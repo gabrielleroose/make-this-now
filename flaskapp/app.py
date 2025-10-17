@@ -19,7 +19,8 @@ def load_recipes() -> dict[str, dict[str, str]]:
 
 @app.route("/")
 def display_index():
-    return render_template("index.html")
+    # all_recipes = load_recipes()
+    return render_template("index.html", all_recipes=load_recipes())
 
 
 @app.route("/about/")

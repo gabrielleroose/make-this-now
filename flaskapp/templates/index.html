@@ -8,4 +8,16 @@
 <p class="lead">Simple, delicious recipes to keep you happy
     and your belly full.</p>
 
+<!-- {{all_recipes}} -->
+
+{% for recipe in all_recipes %}
+<!-- <p>{{recipe}}</p>
+<p>{{all_recipes[recipe]}}</p> -->
+<p>{{all_recipes[recipe]['name']}}<br>
+    {{all_recipes[recipe]['image']}}</p>
+
+{% endfor %}
+
+
 {% endblock %}
+
