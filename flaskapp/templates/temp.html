@@ -1,0 +1,41 @@
+{{all_recipes}}
+
+{% for recipe in all_recipes %}
+<p>{{recipe}}</p>
+<p>{{all_recipes[recipe]}}</p>
+<p>{{all_recipes[recipe]['name']}}<br>
+    {{all_recipes[recipe]['image']}}</p>
+{% endfor %}
+
+
+
+<div class="row pt-4 g-5">
+    {% for recipe in all_recipes %}
+    <!-- <div class="col"> -->
+    <div class="col-12 col-md-6 col-xl-4 col-xxl-3 mb-5">
+    <div class="card h-100 hvr-grow" style="width: 18rem;">
+        <img src="{{url_for('static', filename=all_recipes[recipe]['image'])}}" class="card-img-top" alt="{{all_recipes[recipe]['name']}}">
+        <div class="card-body">
+            <h2 class="card-title">{{all_recipes[recipe]['name']}}</h2>
+        </div>
+    </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+<div class="row pt-4 g-5">
+    {% for recipe in all_recipes.values() %}
+    <!-- <div class="col"> -->
+    <div class="col-12 col-md-6 col-xl-4 col-xxl-3 mb-5">
+
+        <a href="{{url_for('display_recipe', recipe_id=recipe)}}"></a>
+        <div class="card h-100 hvr-grow" style="width: 18rem;">
+            <img src="{{url_for('static', filename=recipe['image'])}}" class="card-img-top" alt="{{recipe['name']}}">
+            <div class="card-body">
+                <h2 class="card-title">{{recipe['name']}}</h2>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
