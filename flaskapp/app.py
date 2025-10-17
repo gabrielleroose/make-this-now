@@ -2,8 +2,19 @@
 # BSD 3-Clause License
 
 from flask import Flask, render_template
+import csv
 
 app = Flask(__name__)
+
+def load_recipes() -> dict[str, dict[str, str]]:
+    with open("recipes.csv", "r") as csvf:
+        recipes = {}
+        for row in csv.DictReader(csvf):
+            recipes[row["slug"]] = row
+    return recipes
+
+# all routes are below this code
+
 
 
 @app.route("/")
