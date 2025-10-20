@@ -29,5 +29,6 @@ def display_about():
 
 @app.route("/recipes/<recipe_id>")
 def display_recipe(recipe_id):
-    print(recipe_id)
-    return render_template("recipe.html")
+    all_recipes=load_recipes()
+    recipe = all_recipes[recipe_id]
+    return render_template("recipe.html", recipe=recipe)
