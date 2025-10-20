@@ -26,3 +26,8 @@ def display_index():
 @app.route("/about/")
 def display_about():
     return render_template("about.html")
+
+@app.route("/recipes/<recipe_id>")
+def display_recipe(recipe_id):
+    print(recipe_id)
+    return render_template("recipe.html")

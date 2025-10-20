@@ -13,13 +13,15 @@
         {% for recipe in all_recipes.values() %}
         <!-- <div class="col"> -->
         <div class="col-12 col-md-6 col-xl-4 col-xxl-3 mb-5">
+            <a href="{{ url_for('display_recipe', recipe_id=recipe['slug']) }}" class="text-decoration-none">
 
-            <div class="card h-100 hvr-grow" style="width: 18rem;">
-                <img src="{{url_for('static', filename=recipe['image'])}}" class="card-img-top" alt="{{recipe['name']}}">
-                <div class="card-body">
-                    <h2 class="card-title">{{recipe['name']}}</h2>
+                <div class="card h-100 hvr-grow" style="width: 18rem;">
+                    <img src="{{url_for('static', filename=recipe['image'])}}" class="card-img-top" alt="{{recipe['name']}}">
+                    <div class="card-body">
+                        <h2 class="card-title">{{recipe['name']}}</h2>
+                    </div>
                 </div>
-            </div>
+            </a>
         </div>
         {% endfor %}
 </div>
