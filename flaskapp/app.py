@@ -31,4 +31,5 @@ def display_about():
 def display_recipe(recipe_id):
     all_recipes=load_recipes()
     recipe = all_recipes[recipe_id]
+    recipe['rating'] = "⭐️" * int(recipe['rating'])
     return render_template("recipe.html", recipe=recipe)

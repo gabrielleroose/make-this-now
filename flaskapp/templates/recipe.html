@@ -1,29 +1,24 @@
 {% extends "base.html" %}
 
-{% block title %}Recipe Name Goes Here{% endblock %}
+{% block title %}{{recipe['name']}}{% endblock %}
 
 {% block content %}
 
-{{recipe}}
-{{recipe['slug']}}
-
-{{recipe['rating']}}
-{{recipe['image']}}
 
 
 <h1 class="display-4">{{recipe['name']}}</h1>
 
 <div class="row row-cols-1 row-cols-lg-2">
     <div class="col">
-        <img src="IMAGE SOURCE" class="img-fluid py-3"
-            alt="RECIPE NAME">
+        <img src="{{url_for('static', filename=recipe['image'])}}" class="img-fluid py-3"
+            alt="{{recipe['name']}}">
     </div>
     <div class="col">
         <p class="pt-3">{{recipe['description']}}</p>
         <p>{{recipe['rating']}}</p>
         <div class="d-grid gap-2 d-md-block row-gap-2">
-            <a href="RECIPE URL" target="_blank" type="button" class="btn btn-primary">Get this Recipe</a>
-            <a href="LINK TO HOME PAGE" type="button" class="btn btn-secondary">Find Another Recipe</a>
+            <a href="{{ recipe['url'] }}" target="_blank" type="button" class="btn btn-primary">Get this Recipe</a>
+            <a href="{{ url_for('display_index') }}" type="button" class="btn btn-secondary">Find Another Recipe</a>
         </div>
     </div>
 </div>
