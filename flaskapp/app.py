@@ -35,6 +35,22 @@ def display_recipe(recipe_id):
     return render_template("recipe.html", recipe=recipe)
 
 
+# ####################          RECIPE-FORM          ############################ #
+
+
+def sluggify_recipe_name(name: str) -> str:
+    """Convert a recipe name to a "slug" string
+
+    Recipe names typically have spaces, which look like %20 in a URL. This looks terrible, so we will replace the spaces with a hyphen: `-`.
+
+    >>> sluggify_recipe_name("Three Bean Chili")
+    'Three-Bean-Chili'
+    >>> sluggify_recipe_name("S'mores")
+    'Smores'
+    """
+    return name.replace(" ", "-").replace("'", "")
+
+
 @app.route("/add-recipe/", methods=['GET', 'POST'])
 def handle_new_recipe():
     # if GET method - see the add recipe form
@@ -43,4 +59,19 @@ def handle_new_recipe():
 
     # if POST method - we are grabbing the form data
     else:
+        # variables where the value is the form data
+        name = request.form['name']
+        description = request.form['description']
+        rating = request.form['rating']
+        url = request.form['url']
+
+        # placeholder image is already included in recipe_images
+        image = 'images/recipe-images/null_image.jpg'
+
+
+        # set up the data in a dictionary (CSV)
+        # {slug: {}, slug: {}}
+
+        # add that dictionary to the CSV as new entry
+
         return redirect(url_for('display_index'))
