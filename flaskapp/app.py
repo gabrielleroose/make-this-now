@@ -13,6 +13,17 @@ def load_recipes() -> dict[str, dict[str, str]]:
             recipes[row["slug"]] = row
     return recipes
 
+
+# For form data
+def save_recipes(all_recipes):
+    with open('recipes.csv', mode='w', newline='') as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=[
+            'slug', 'name', 'description', 'image', 'rating', 'url'])
+        writer.writeheader()
+        for recipe in all_recipes.values():
+            writer.writerow(recipe)
+
+
 # all routes are below this code
 
 
@@ -61,6 +72,7 @@ def handle_new_recipe():
     else:
         # variables where the value is the form data
         name = request.form['name']
+        slug = sluggify_recipe_name(name)
         description = request.form['description']
         rating = request.form['rating']
         url = request.form['url']
@@ -71,7 +83,16 @@ def handle_new_recipe():
 
         # set up the data in a dictionary (CSV)
         # {slug: {}, slug: {}}
+        new_recipe = {'slug': slug, 'name': name, 'description': description, 
+                      'rating': rating, 'url': url, 'image': image }
+        
 
         # add that dictionary to the CSV as new entry
+        all_recipes = load_recipes()
+
+        # how do we add a new entry in all_recipes for our new recipe???
+        all_recipes[slug] = new_recipe
+
+        save_recipes(all_recipes)
 
         return redirect(url_for('display_index'))
