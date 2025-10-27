@@ -33,3 +33,8 @@ def display_recipe(recipe_id):
     recipe = all_recipes[recipe_id]
     recipe['rating'] = "⭐️" * int(recipe['rating'])
     return render_template("recipe.html", recipe=recipe)
+
+
+@app.route("/add-recipe/")
+def handle_new_recipe():
+    return render_template("recipe-form.html")
