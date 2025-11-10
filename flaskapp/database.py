@@ -22,6 +22,30 @@ def get_connection():
         cursorclass=pymysql.cursors.DictCursor,
     )
 
+def add_recipe(recipe: dict):
+    conn = get_connection()
+    with conn.cursor() as curr:
+        curr.execute(
+            """
+            insert into recipes
+                (slug, name, description, image, rating, url)
+            values
+                (%s, %s, %s, %s, %s, %s)
+            """,
+            (recipe["slug"], recipe["name"], recipe["description"], recipe["image"], recipe["rating"], recipe["url"])
+        )
+    conn.commit()
+    conn.close()
+
+def get_recipes() -> list[dict]:
+    conn = get_connection()
+    with conn.cursor() as curr:
+        curr.execute("select * from recipes")
+        recipes = curr.fetchall()
+    conn.close()
+    return recipes
+
+
 
 def initialize_db():
     conn = get_connection()
@@ -30,13 +54,13 @@ def initialize_db():
     recipes_table = """
     create table recipes (
     id integer auto_increment primary key,
-    slug varchar(__) not null,
-    name varchar(__) not null,
-    description varchar(__) not null,
-    image varchar(__) not null,
+    slug varchar(50) not null,
+    name varchar(50) not null,
+    description varchar(255) not null,
+    image varchar(100) not null,
     rating integer not null,
-    url varchar(__) not null
-) engine=InnoDB
+    url varchar(100) not null
+    ) engine=InnoDB
 
     """
 
