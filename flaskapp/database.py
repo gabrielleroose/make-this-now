@@ -56,10 +56,10 @@ def initialize_db():
     id integer auto_increment primary key,
     slug varchar(50) not null,
     name varchar(50) not null,
-    description varchar(255) not null,
+    description varchar(800) not null,
     image varchar(100) not null,
     rating integer not null,
-    url varchar(100) not null
+    url varchar(255) not null
     ) engine=InnoDB
 
     """
@@ -71,6 +71,12 @@ def initialize_db():
         curr.execute(recipes_table)
     conn.commit()
     conn.close()
+
+    with open("recipes.csv") as csvf:
+        recipes = list(csv.DictReader(csvf))
+
+    for row in recipes:
+        add_recipe(row)
 
 
 if __name__ == "__main__":
