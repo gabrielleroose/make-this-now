@@ -7,23 +7,6 @@ from flaskapp import database as db
 
 app = Flask(__name__)
 
-def load_recipes() -> dict[str, dict[str, str]]:
-    with open("recipes.csv", "r") as csvf:
-        recipes = {}
-        for row in csv.DictReader(csvf):
-            recipes[row["slug"]] = row
-    return recipes
-
-
-# For form data
-def save_recipes(all_recipes):
-    with open('recipes.csv', mode='w', newline='') as csv_file:
-        writer = csv.DictWriter(csv_file, fieldnames=[
-            'slug', 'name', 'description', 'image', 'rating', 'url'])
-        writer.writeheader()
-        for recipe in all_recipes.values():
-            writer.writerow(recipe)
-
 
 # all routes are below this code
             
@@ -61,37 +44,28 @@ def sluggify_recipe_name(name: str) -> str:
     return name.replace(" ", "-").replace("'", "")
 
 
-@app.route("/add-recipe/", methods=['GET', 'POST'])
+@app.route("/add-recipe/", methods=["GET", "POST"])
 def handle_new_recipe():
-    # if GET method - see the add recipe form
-    if request.method == 'GET':
+    if request.method == "GET":
         return render_template("recipe-form.html")
 
-    # if POST method - we are grabbing the form data
-    else:
-        # variables where the value is the form data
-        name = request.form['name']
-        slug = sluggify_recipe_name(name)
-        description = request.form['description']
-        rating = request.form['rating']
-        url = request.form['url']
+    # POST
+    name = request.form["name"]
+    slug = sluggify_recipe_name(name)
+    description = request.form["description"]
+    rating = request.form["rating"]
+    url = request.form["url"]
+    image = "images/recipe-images/null_image.jpg"
 
-        # placeholder image is already included in recipe_images
-        image = 'images/recipe-images/null_image.jpg'
+    db.add_recipe(
+        {
+            "name": name,
+            "slug": slug,
+            "description": description,
+            "rating": rating,
+            "url": url,
+            "image": image,
+        }
+    )
 
-
-        # set up the data in a dictionary (CSV)
-        # {slug: {}, slug: {}}
-        new_recipe = {'slug': slug, 'name': name, 'description': description, 
-                      'rating': rating, 'url': url, 'image': image }
-        
-
-        # add that dictionary to the CSV as new entry
-        all_recipes = load_recipes()
-
-        # how do we add a new entry in all_recipes for our new recipe???
-        all_recipes[slug] = new_recipe
-
-        save_recipes(all_recipes)
-
-        return redirect(url_for('display_index'))
+    return redirect(url_for("display_index"))
