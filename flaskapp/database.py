@@ -90,7 +90,7 @@ def initialize_db():
 
 
 if __name__ == "__main__":
-    # initialize_db()
+    initialize_db()
 
     # test my functions
-    print(get_one_recipe(1))
+    # print(get_recipes())

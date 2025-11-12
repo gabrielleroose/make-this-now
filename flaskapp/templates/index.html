@@ -10,7 +10,7 @@
 
 
 <div class="row pt-4 g-5">
-        {% for recipe in all_recipes.values() %}
+        {% for recipe in all_recipes %}
         <!-- <div class="col"> -->
         <div class="col-12 col-md-6 col-xl-4 col-xxl-3 mb-5">
             <a href="{{ url_for('display_recipe', recipe_id=recipe['slug']) }}" class="text-decoration-none">

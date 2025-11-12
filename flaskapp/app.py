@@ -2,7 +2,8 @@
 # BSD 3-Clause License
 
 from flask import Flask, render_template, url_for, redirect, request
-import csv
+from flaskapp import database as db
+
 
 app = Flask(__name__)
 
@@ -25,13 +26,11 @@ def save_recipes(all_recipes):
 
 
 # all routes are below this code
-
-
-
+            
 @app.route("/")
 def display_index():
-    # all_recipes = load_recipes()
-    return render_template("index.html", all_recipes=load_recipes())
+    all_recipes=db.get_recipes()
+    return render_template("index.html", all_recipes=all_recipes)
 
 
 @app.route("/about/")
