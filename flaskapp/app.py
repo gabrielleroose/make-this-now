@@ -37,12 +37,12 @@ def display_index():
 def display_about():
     return render_template("about.html")
 
-@app.route("/recipes/<recipe_id>")
+@app.route("/recipe/<recipe_id>/")
 def display_recipe(recipe_id):
-    all_recipes=load_recipes()
-    recipe = all_recipes[recipe_id]
-    recipe['rating'] = "⭐️" * int(recipe['rating'])
-    return render_template("recipe.html", recipe=recipe)
+    specific_recipe = db.get_one_recipe(recipe_id)
+    specific_recipe["rating"] = "⭐" * int(specific_recipe["rating"])
+    return render_template("recipe.html", recipe=specific_recipe)
+
 
 
 # ####################          RECIPE-FORM          ############################ #
