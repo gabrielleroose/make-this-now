@@ -46,6 +46,16 @@ def get_recipes() -> list[dict]:
     return recipes
 
 
+def get_one_recipe(rid: int) -> dict:
+    conn = get_connection()
+    with conn.cursor() as curr:
+        curr.execute("select * from recipes where id = %s", (rid,))
+        recipe = curr.fetchone()
+    conn.close()
+    return recipe
+
+
+
 
 def initialize_db():
     conn = get_connection()
@@ -80,4 +90,7 @@ def initialize_db():
 
 
 if __name__ == "__main__":
-    initialize_db()
+    # initialize_db()
+
+    # test my functions
+    print(get_one_recipe(1))
