@@ -19,6 +19,8 @@
                     <img src="{{url_for('static', filename=recipe['image'])}}" class="card-img-top" alt="{{recipe['name']}}">
                     <div class="card-body">
                         <h2 class="card-title">{{recipe['name']}}</h2>
+                        <!-- add a star rating -->
+                        <p>{{ recipe['rating'] }} ⭐</p>
                     </div>
                 </div>
             </a>

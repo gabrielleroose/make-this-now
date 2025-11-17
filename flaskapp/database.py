@@ -40,7 +40,7 @@ def add_recipe(recipe: dict):
 def get_recipes() -> list[dict]:
     conn = get_connection()
     with conn.cursor() as curr:
-        curr.execute("select * from recipes")
+        curr.execute("select * from recipes order by rating desc")
         recipes = curr.fetchall()
     conn.close()
     return recipes
