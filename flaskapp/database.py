@@ -55,6 +55,22 @@ def get_one_recipe(rid: int) -> dict:
     return recipe
 
 
+def delete_recipe(rid: int) -> None:
+    conn = get_connection()
+    with conn.cursor() as curr:
+        curr.execute("delete from recipes where id = %s", (rid,))
+        ...
+    conn.commit()
+    conn.close()
+
+def update_rating(rid: int, new_rating: int) -> None:
+    conn = get_connection()
+    with conn.cursor() as curr:
+        curr.execute("update recipes set rating = %s where id = %s", (new_rating, rid,))
+        ...
+    conn.commit()
+    conn.close()
+
 
 
 def initialize_db():
