@@ -17,8 +17,13 @@
         <p class="pt-3">{{recipe['description']}}</p>
         <p>{{recipe['rating']}}</p>
         <div class="d-grid gap-2 d-md-block row-gap-2">
-            <a href="{{ recipe['url'] }}" target="_blank" type="button" class="btn btn-primary">Get this Recipe</a>
+            <a href="{{ recipe['url'] }}" target="_blank" type="button" class="btn btn-primary">Get This Recipe</a>
             <a href="{{ url_for('display_index') }}" type="button" class="btn btn-secondary">Find Another Recipe</a>
+        </div>
+        <div>
+            <form action="{{url_for('handle_delete_recipe', rid=recipe['id']) }}" method="post">
+            <button class="btn btn-danger mt-3" type="submit">Delete This Recipe</button>
+            </form>
         </div>
     </div>
 </div>

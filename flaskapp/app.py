@@ -69,3 +69,13 @@ def handle_new_recipe():
     )
 
     return redirect(url_for("display_index"))
+
+
+# Route to handle recipe deletion
+@app.route("/recipe/<rid>/delete/", methods=["POST"])
+def handle_delete_recipe(rid):
+    db.delete_recipe(rid)
+    # when done deleting the recipe
+    # redirect our app to run the "show the homepage" index route
+    return redirect(url_for("display_index"))
+
