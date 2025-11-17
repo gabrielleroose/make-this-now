@@ -17,7 +17,7 @@
         <p class="pt-3">{{recipe['description']}}</p>
         <p>{{recipe['rating']}}</p>
 
-        <form action="{{ url_for('handle_new_recipe', rid=recipe['id'])}}" method="post"
+        <form action="{{ url_for('handle_rating_update', rid=recipe['id'])}}" method="post"
             class="row row-cols g-2 align-items-center">
             <div class="col-sm-3">
                 <label class="visually-hidden" for="rating">Rating</label>

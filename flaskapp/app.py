@@ -79,3 +79,14 @@ def handle_delete_recipe(rid):
     # redirect our app to run the "show the homepage" index route
     return redirect(url_for("display_index"))
 
+
+@app.route("/recipe/<rid>/update/rating/", methods=["POST"])
+def handle_rating_update(rid):
+    # gets new rating from the form
+    new_rating = request.form['rating']
+    # use db to update the rating value
+    db.update_rating(rid, new_rating)
+    # return / redirect the use to the home page
+    return redirect(url_for("display_index"))
+
+
