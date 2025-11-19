@@ -50,25 +50,38 @@ def handle_new_recipe():
         return render_template("recipe-form.html")
 
     # POST
-    name = request.form["name"]
-    slug = sluggify_recipe_name(name)
-    description = request.form["description"]
-    rating = request.form["rating"]
-    url = request.form["url"]
-    image = "images/recipe-images/null_image.jpg"
+    # if POST method - we are grabbing the form data
+    else:
+        # Variab;es where the value is the form data
 
-    db.add_recipe(
-        {
-            "name": name,
-            "slug": slug,
-            "description": description,
-            "rating": rating,
-            "url": url,
-            "image": image,
-        }
-    )
+        # What if the user types in a name that is 60 chars long?
+        name = request.form["name"]
+        assert 1 <= len(name) <= 50
 
-    return redirect(url_for("display_index"))
+        slug = sluggify_recipe_name(name)
+        description = request.form["description"]
+        assert 1 <= len(description) <= 800
+
+        rating = request.form["rating"]
+        assert rating in ("1", "2", "3", "4", "5")
+
+        url = request.form["url"]
+        assert 1 <= len(url) <= 255
+        image = "images/recipe-images/null_image.jpg"
+
+
+        db.add_recipe(
+            {
+                "name": name,
+                "slug": slug,
+                "description": description,
+                "rating": rating,
+                "url": url,
+                "image": image,
+            }
+        )
+
+        return redirect(url_for("display_index"))
 
 
 # Route to handle recipe deletion
