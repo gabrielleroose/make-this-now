@@ -12,11 +12,11 @@
 
     <div class="mb-3">
         <label for="recipe-name" class="form-label">Recipe Name:</label>
-        <input type="text" class="form-control" name="name" id="recipe-name" placeholder="Name of Recipe" required>
+        <input type="text" class="form-control" name="name" id="recipe-name" placeholder="Name of Recipe" minlength=2 maxlength=50 required>
     </div>
     <div class="mb-3">
         <label for="description" class="form-label">Brief Description:</label>
-        <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+        <textarea class="form-control" id="description" name="description" rows="3" minlength="2" maxlength="800" required></textarea>
     </div>
     <fieldset class="row mb-3">
         <legend class="col-form-label col-sm-2 pt-0">Recipe's Rating:</legend>
