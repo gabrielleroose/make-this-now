@@ -1,5 +1,16 @@
 {% extends "base.html" %}
 
+{% if recipe %}
+
+{% set validated = True %}
+
+{% set name = recipe['name'] %}
+{% set description = recipe['description'] %}
+{% set url = recipe['url'] %}
+
+{% endif %}
+
+
 {% block title %} Add Recipe {% endblock %}
 
 {% block content %}
@@ -13,11 +24,13 @@
 
     <div class="mb-3">
         <label for="recipe-name" class="form-label">Recipe Name:</label>
-        <input type="text" class="form-control" name="name" id="recipe-name" placeholder="Name of Recipe" minlength=2 maxlength=50 required>
+        <input type="text" class="form-control {{ 'is-invalid' if validated and not name }}" name="name" id="recipe-name" value="{{ name }}" placeholder="Name of Recipe" minlength=2 maxlength=50 required>
+        <div class="invalid-feedback">Name must be between 1 and 50 characters</div>
     </div>
     <div class="mb-3">
         <label for="description" class="form-label">Brief Description:</label>
-        <textarea class="form-control" id="description" name="description" rows="3" minlength="2" maxlength="800" required></textarea>
+        <textarea class="form-control {{ 'is-invalid' if validated and not description }}" id="description" name="description" value="{{ description }}" rows="3" minlength="2" maxlength="800" required></textarea>
+        <div class="invalid-feedback">Text must be less than 800 characters</div>
     </div>
     <fieldset class="row mb-3">
         <legend class="col-form-label col-sm-2 pt-0">Recipe's Rating:</legend>
@@ -56,7 +69,8 @@
     </fieldset>
     <div class="mb-3">
         <label for="url" class="form-label">Full Recipe URL:</label>
-        <input type="url" class="form-control" name="url" id="url" placeholder="https://www.recipe.com" required>
+        <input type="url" class="form-control {{ 'is-invalid' if validated and not url }}" name="url" id="url" value="{{ url }}" placeholder="https://www.recipe.com" required>
+        <div class="invalid-feedback">URLs cannot be longer than 255 characters</div>
     </div>
     
     
