@@ -44,6 +44,35 @@ def sluggify_recipe_name(name: str) -> str:
     return name.replace(" ", "-").replace("'", "")
 
 
+
+def validate_recipe(name, description, rating, url) -> dict[str, str]:
+    validated = {
+        "name": "",
+        "description": "",
+        "rating": "",
+        "url": "",
+    }
+
+    # if the name is between 1 and 50 characters...
+    if 1 <= len(name) <= 50:
+        validated["name"] = name
+
+    # if the description is between 1 and 800 characters...
+    if 1 <= len(description) <= 800:
+        validated["description"] = description
+
+    # if the rating is 1, 2, 3, 4, 5...
+    if rating in ("1", "2", "3", "4", "5"):
+        validated["rating"] = rating
+
+    # if the url is between 1 and 255
+    if 1 <= len(url) <= 255:
+        validated["url"] = url
+
+    return validated
+
+
+
 @app.route("/add-recipe/", methods=["GET", "POST"])
 def handle_new_recipe():
     if request.method == "GET":
@@ -56,18 +85,26 @@ def handle_new_recipe():
 
         # What if the user types in a name that is 60 chars long?
         name = request.form["name"]
-        assert 1 <= len(name) <= 50
+        # assert 1 <= len(name) <= 50
 
         slug = sluggify_recipe_name(name)
         description = request.form["description"]
-        assert 1 <= len(description) <= 800
+        # assert 1 <= len(description) <= 800
 
         rating = request.form["rating"]
         assert rating in ("1", "2", "3", "4", "5")
 
         url = request.form["url"]
-        assert 1 <= len(url) <= 255
+        # assert 1 <= len(url) <= 255
+
+        # placeholder image is already included in recipe_images
         image = "images/recipe-images/null_image.jpg"
+
+
+        validated = validate_recipe(name, description, rating, url)
+
+        if not all(validated.values()):
+            return render_template("recipe-form.html", recipe=validated)
 
 
         db.add_recipe(
