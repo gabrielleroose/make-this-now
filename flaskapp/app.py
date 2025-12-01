@@ -23,7 +23,7 @@ def display_about():
 @app.route("/recipe/<recipe_id>/")
 def display_recipe(recipe_id):
     specific_recipe = db.get_one_recipe(recipe_id)
-    specific_recipe["rating"] = "⭐" * int(specific_recipe["rating"])
+    # specific_recipe["rating"] = "⭐" * int(specific_recipe["rating"])
     return render_template("recipe.html", recipe=specific_recipe)
 
 
