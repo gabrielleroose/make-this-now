@@ -124,6 +124,8 @@ def handle_new_recipe():
 # Route to handle recipe deletion
 @app.route("/recipe/<rid>/delete/", methods=["POST"])
 def handle_delete_recipe(rid):
+    assert rid
+    assert str(rid).isnumeric()
     db.delete_recipe(rid)
     # when done deleting the recipe
     # redirect our app to run the "show the homepage" index route
@@ -134,6 +136,9 @@ def handle_delete_recipe(rid):
 def handle_rating_update(rid):
     # gets new rating from the form
     new_rating = request.form['rating']
+    assert rid
+    assert str(rid).isnumeric()
+    assert new_rating in ("1", "2", "3", "4", "5")
     # use db to update the rating value
     db.update_rating(rid, new_rating)
     # return / redirect the use to the home page
