@@ -1,25 +1,15 @@
 import csv
 import os
 
-import pymysql
+import psycopg2
+import psycopg2.extras
 
-
-def load_password():
-    path = os.path.join(os.path.expanduser("~"), "i211f25-password.txt")
-    with open(path) as fh:
-        return fh.read().strip()
-
-
-DB_PASSWORD = load_password()
 
 
 def get_connection():
-    return pymysql.connect(
-        host="db.luddy.indiana.edu",
-        user="i211f25_groose",
-        password=DB_PASSWORD,
-        database="i211f25_groose",
-        cursorclass=pymysql.cursors.DictCursor,
+    return psycopg2.connect(
+        os.environ["DATABASE_URL"],
+        cursor_factory=psycopg2.extras.RealDictCursor,
     )
 
 def add_recipe(recipe: dict):
@@ -77,14 +67,14 @@ def initialize_db():
     # TODO: add "create table" variables here
     recipes_table = """
     create table recipes (
-    id integer auto_increment primary key,
+    id serial primary key,
     slug varchar(50) not null,
     name varchar(50) not null,
     description varchar(800) not null,
     image varchar(100) not null,
     rating integer not null,
     url varchar(255) not null
-    ) engine=InnoDB
+    )
 
     """
 
